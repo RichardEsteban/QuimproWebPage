@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { getProducts } from "@/lib/products-db"
+import { whatsappUrl } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "Solventes químicos Perú — Thinner, aguarrás e industria | QUIMPRO",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solventes químicos Perú — Thinner, aguarrás e industria | QUIMPRO",
     description: "Solventes químicos de calidad: thinner, aguarrás y alcohol isopropílico con entrega en todo Perú.",
-    url: "https://quimpro.example/solventes-quimicos-peru",
+    url: "https://www.quimicaproceres.com/solventes-quimicos-peru",
     type: "website",
     images: [
       {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     title: "Solventes químicos Perú — QUIMPRO",
     description: "Thinner, aguarrás y solventes industriales con entrega en todo Perú.",
   },
-  canonical: "https://quimpro.example/solventes-quimicos-peru",
+  alternates: { canonical: "https://www.quimicaproceres.com/solventes-quimicos-peru" },
 }
 
 export default async function SolventesPeru() {
@@ -58,13 +59,13 @@ export default async function SolventesPeru() {
             name: "Solventes químicos Perú — Suministro industrial",
             description:
               "Solventes químicos de calidad: thinner, aguarrás y alcohol isopropílico con entrega desde Lima Este.",
-            url: "https://quimpro.example/solventes-quimicos-peru",
+            url: "https://www.quimicaproceres.com/solventes-quimicos-peru",
             publisher: {
               "@type": "Organization",
               name: "QUIMPRO",
               logo: {
                 "@type": "ImageObject",
-                url: "https://quimpro.example/logo.jpg",
+                url: "https://www.quimicaproceres.com/logo.jpg",
               },
             },
           })
@@ -98,7 +99,7 @@ export default async function SolventesPeru() {
           <div className="flex gap-4 mb-12">
             <a
               className="inline-block bg-[#25D366] text-white px-6 py-3 rounded-lg"
-              href="https://wa.me/992360331?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20solventes%20qu%C3%ADmicos%20Per%C3%BA"
+              href={whatsappUrl("Hola, quiero información sobre solventes químicos Perú")}
               target="_blank"
               rel="noreferrer"
             >

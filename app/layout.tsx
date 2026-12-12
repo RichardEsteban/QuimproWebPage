@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { IBM_Plex_Sans, Space_Grotesk, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { PHONE_E164, SITE_URL } from '@/lib/site-config'
 
 const _ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -17,6 +18,8 @@ const _spaceGrotesk = Space_Grotesk({
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: 'QUIMPRO — Thinner y solventes químicos | Lima Este, Perú',
   description:
     'QUIMPRO: 20+ años ofreciendo thinner acrílico, aguarrás, alcohol isopropílico y solventes industriales. ISO 9001:2015. Entrega en Lima Este y envío a todo Perú.',
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
       'QUIMPRO: 20+ años ofreciendo thinner acrílico, aguarrás, alcohol isopropílico y solventes industriales. ISO 9001:2015.',
     siteName: 'QUIMPRO',
     type: 'website',
-    url: 'https://quimicaproceres.com',
+    url: SITE_URL,
     images: [
       {
         url: '/logo.jpg',
@@ -71,8 +74,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "QUIMPRO",
-              url: "https://quimicaproceres.com",
-              logo: "https://quimicaproceres.com/logo.jpg",
+              url: SITE_URL,
+              logo: `${SITE_URL}/logo.jpg`,
               sameAs: [
                 "https://www.facebook.com/quimicaproceres",
               ],
@@ -85,7 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               contactPoint: [
                 {
                   "@type": "ContactPoint",
-                  telephone: "+51 992360331",
+                  telephone: PHONE_E164,
                   contactType: "sales",
                   areaServed: "PE"
                 }

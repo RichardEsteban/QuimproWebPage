@@ -5,12 +5,14 @@ import Link from "next/link"
 import Image from "next/image"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { whatsappUrl } from "@/lib/site-config"
 
+// Rutas con "/" delante para que funcionen también desde /blog y /products/...
 const navLinks = [
-  { href: "#home", label: "Inicio" },
-  { href: "#about", label: "Nosotros" },
-  { href: "#products", label: "Productos" },
-  { href: "#contact", label: "Contacto" },
+  { href: "/#home", label: "Inicio" },
+  { href: "/#about", label: "Nosotros" },
+  { href: "/#products", label: "Productos" },
+  { href: "/#contact", label: "Contacto" },
   { href: "/blog", label: "Blog" },
 ]
 
@@ -45,7 +47,7 @@ export function Header() {
 
         <div className="hidden md:block">
           <Button asChild>
-            <a href="https://wa.me/920016148" target="_blank" rel="noopener noreferrer">
+            <a href={whatsappUrl("Hola, quiero realizar un pedido")} target="_blank" rel="noopener noreferrer">
               Realiza tu pedido
             </a>
           </Button>
@@ -80,9 +82,14 @@ export function Header() {
             ))}
             <div className="pt-4">
               <Button asChild className="w-full">
-                <Link href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                <a
+                  href={whatsappUrl("Hola, quiero realizar un pedido")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
                   Realiza tu pedido
-                </Link>
+                </a>
               </Button>
             </div>
           </div>
