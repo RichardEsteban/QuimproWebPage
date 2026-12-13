@@ -48,25 +48,41 @@ export function HomeHero() {
           </div>
         </div>
 
-        {/* Composición de envases sobre el azul de la etiqueta */}
-        <div className="relative mx-auto aspect-[5/4] w-full max-w-xl">
-          <div className="absolute inset-0 rounded-[2rem] bg-brand" />
-          <div className="absolute -right-6 -top-6 h-40 w-40 rounded-full bg-brand-yellow" aria-hidden="true" />
-          <div className="absolute bottom-[8%] left-[6%] w-[36%] rotate-[-6deg] rounded-2xl bg-white p-3 shadow-xl">
-            <Image src="/products/ThinnerNFSC200-1.jpeg" alt="Thinner Acrílico Automotriz NFSC-200" width={400} height={400} className="h-auto w-full" />
-          </div>
-          <div className="absolute bottom-[4%] left-[30%] z-10 w-[44%] rounded-2xl bg-white p-3 shadow-2xl">
-            <Image src="/products/ThinnerNFSC100-1.jpeg" alt="Thinner Acrílico NFSC-100" width={500} height={500} priority className="h-auto w-full" />
-          </div>
-          <div className="absolute bottom-[10%] right-[5%] w-[32%] rotate-[6deg] rounded-2xl bg-white p-3 shadow-xl">
-            <Image src="/products/ThinnerAguarraz1.jpeg" alt="Aguarrás Mineral" width={400} height={400} className="h-auto w-full" />
-          </div>
-          <div className="absolute left-6 top-6 rounded-xl bg-white/95 px-4 py-2 text-brand-dark shadow">
-            <p className="text-3xl font-bold leading-none">+20</p>
-            <p className="text-xs font-semibold uppercase tracking-wide">años fabricando</p>
-          </div>
-        </div>
+        <HeroVisual />
       </div>
     </section>
+  )
+}
+
+/* Producto estrella: el envase recortado en grande, con sus atributos señalados */
+const CALLOUTS = [
+  { text: "Reforzado", sub: "Alto poder de dilución", pos: "left-0 top-[18%]" },
+  { text: "Acabado brillante", sub: "Evaporación controlada", pos: "right-0 top-[40%]" },
+  { text: "Del litro al cilindro", sub: "0.45 L a 55 galones", pos: "left-0 bottom-[16%]" },
+]
+
+function HeroVisual() {
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-xl">
+      <div className="absolute inset-[6%] rounded-full bg-brand-yellow" aria-hidden="true" />
+      <div className="absolute inset-[16%] rounded-full border-[3px] border-dashed border-brand/30" aria-hidden="true" />
+      <Image
+        src="/products/recortes/nfsc100.webp"
+        alt="Thinner Acrílico NFSC-100"
+        width={404}
+        height={900}
+        priority
+        className="absolute left-1/2 top-[4%] h-auto w-[44%] -translate-x-1/2 drop-shadow-[0_24px_24px_rgba(11,31,77,0.35)]"
+      />
+      {CALLOUTS.map((c) => (
+        <div key={c.text} className={`absolute ${c.pos} max-w-[46%] rounded-xl bg-white px-3 py-2 shadow-lg sm:px-4 sm:py-2.5`}>
+          <p className="text-xs font-bold text-brand-dark sm:text-sm">{c.text}</p>
+          <p className="text-[11px] text-muted-foreground sm:text-xs">{c.sub}</p>
+        </div>
+      ))}
+      <span className="absolute bottom-[2%] right-[4%] rounded-full bg-brand px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white sm:px-4 sm:py-2 sm:text-xs">
+        Thinner Acrílico NFSC-100
+      </span>
+    </div>
   )
 }
