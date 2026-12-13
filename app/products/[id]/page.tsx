@@ -127,7 +127,7 @@ export default async function ProductPage({
                 Inicio
               </Link>
               <span>/</span>
-              <Link href="/#products" className="hover:text-primary transition-colors">
+              <Link href="/products" className="hover:text-primary transition-colors">
                 Productos
               </Link>
               <span>/</span>
@@ -238,7 +238,7 @@ export default async function ProductPage({
                 </Button>
 
                 <Button asChild variant="outline" className="w-full bg-transparent">
-                  <Link href="/#products">
+                  <Link href="/products">
                     <ArrowLeft className="mr-2 h-4 w-4" />
                   Volver a productos
                   </Link>
