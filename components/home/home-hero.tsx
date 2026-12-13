@@ -69,8 +69,8 @@ function HeroVisual() {
       <Image
         src="/products/recortes/nfsc100.webp"
         alt="Thinner Acrílico NFSC-100"
-        width={404}
-        height={900}
+        width={387}
+        height={896}
         priority
         className="absolute left-1/2 top-[4%] h-auto w-[44%] -translate-x-1/2 drop-shadow-[0_24px_24px_rgba(11,31,77,0.35)]"
       />
