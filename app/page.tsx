@@ -1,23 +1,28 @@
 import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
-import { About } from "@/components/about"
-import { Products } from "@/components/products"
-import { ProductApplicationCarousel } from "@/components/product-application-carousel"
+import { HomeHero } from "@/components/home/home-hero"
+import { TrustStrip, SegmentPicker, FeaturedProducts, PresentationsBand, AboutBand } from "@/components/home/home-sections"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
+import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { getProducts } from "@/lib/products-db"
+import { FEATURED_IDS } from "@/lib/catalog"
 
 export default async function Home() {
   const products = await getProducts()
+  const featured = FEATURED_IDS.map((id) => products.find((p) => p.id === id)).filter((p) => p !== undefined)
+
   return (
     <main className="min-h-screen">
       <Header />
-      <Hero />
-      <ProductApplicationCarousel />
-      <Products products={products} />
-      <About />
+      <HomeHero />
+      <TrustStrip />
+      <SegmentPicker />
+      <FeaturedProducts products={featured} />
+      <PresentationsBand />
+      <AboutBand />
       <Contact />
       <Footer />
+      <WhatsAppFloat />
     </main>
   )
 }

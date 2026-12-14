@@ -1,90 +1,67 @@
 import Link from "next/link"
 import Image from "next/image"
+import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164, whatsappUrl } from "@/lib/site-config"
+import { SEGMENTS } from "@/lib/catalog"
 
-const footerLinks = {
-  company: [
-    { label: "Nosotros", href: "/#about" },
-    { label: "Nuestros productos", href: "/#products" },
-    { label: "Contacto", href: "/#contact" },
-  ],
-  products: [
-    { label: "Solventes industriales", href: "/#products" },
-    { label: "Solventes automotrices", href: "/#products" },
-    { label: "Solventes comerciales", href: "/#products" },
-  ],
-  support: [
-    { label: "Soporte técnico", href: "/#contact" },
-    { label: "Hojas de seguridad (MSDS)", href: "#" },
-    { label: "Certificaciones de calidad", href: "/#about" },
-  ],
-}
+const companyLinks = [
+  { label: "Nosotros", href: "/#nosotros" },
+  { label: "Catálogo de productos", href: "/products" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contacto", href: "/#contact" },
+]
+
+const supportLinks = [
+  { label: "Fichas técnicas", href: "/products#fichas" },
+  { label: "Hojas de seguridad (SDS)", href: "/products#fichas" },
+  { label: "Política del SIG (PDF)", href: "/POL-SIG-001 POLITICA SIG.pdf" },
+  { label: "Alcance del SIG (PDF)", href: "/REG-GG-004 - ALCANCE DEL SIG (1).pdf" },
+]
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background">
-      <div className="mx-auto max-w-7xl px-4 py-12 lg:px-8 lg:py-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <Image
-                src="/logo.jpg"
-                alt=""
-                width={0}
-                height={50}
-                sizes="100vw"
-                className="rounded-lg w-30 h-25"
-              />
-              <span className="text-xl font-bold"></span>
-            </Link>
-            <p className="mt-4 text-sm text-background/70 max-w-xs">
-              Fabricante y distribuidor líder de solventes químicos de alta calidad para aplicaciones industriales, automotrices y comerciales.
+    <footer className="bg-brand-dark text-white">
+      <div className="mx-auto max-w-7xl px-4 py-14 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Image src="/logo.jpg" alt="QUIMPRO" width={96} height={96} className="h-20 w-auto rounded-lg" />
+            <p className="mt-4 max-w-xs text-sm text-white/70">
+              Fabricantes de thinners, diluyentes y alcoholes para la industria, el taller y la ferretería. Lima, Perú.
             </p>
-            <p className="mt-4 text-sm text-background/70">
-              Certificación ISO 9001:2015
+            <p className="mt-3 inline-block rounded-full bg-brand-yellow px-3 py-1 text-xs font-bold text-brand-dark">
+              ISO 9001:2015
             </p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">Empresa</h3>
-            <ul className="mt-4 space-y-2">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FooterColumn title="Empresa" links={companyLinks} />
+          <FooterColumn
+            title="Productos para"
+            links={SEGMENTS.map((s) => ({ label: s.label, href: `/products?uso=${s.id}` }))}
+          />
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">Productos</h3>
-            <ul className="mt-4 space-y-2">
-              {footerLinks.products.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+            <h3 className="text-sm font-bold uppercase tracking-wider text-brand-yellow">Atención</h3>
+            <ul className="mt-4 space-y-2 text-sm text-white/80">
+              <li>
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  WhatsApp {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${PHONE_E164}`} className="hover:text-white">
+                  Llamar {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
             </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">Soporte</h3>
-            <ul className="mt-4 space-y-2">
-              {footerLinks.support.map((link) => (
+            <h3 className="mt-6 text-sm font-bold uppercase tracking-wider text-brand-yellow">Documentos</h3>
+            <ul className="mt-3 space-y-2">
+              {supportLinks.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
+                  <Link href={link.href} className="text-sm text-white/80 hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -93,22 +70,27 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-background/10 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-sm text-background/70">
-              &copy; {new Date().getFullYear()} QUIMPRO. Todos los derechos reservados.
-            </p>
-            <div className="flex gap-6">
-              <Link href="#" className="text-sm text-background/70 hover:text-background transition-colors">
-                Política de privacidad
-              </Link>
-              <Link href="#" className="text-sm text-background/70 hover:text-background transition-colors">
-                Términos de servicio
-              </Link>
-            </div>
-          </div>
+        <div className="mt-12 border-t border-white/10 pt-6 text-sm text-white/60">
+          &copy; {new Date().getFullYear()} QUIMPRO · Química Proceres. Todos los derechos reservados.
         </div>
       </div>
     </footer>
+  )
+}
+
+function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <div>
+      <h3 className="text-sm font-bold uppercase tracking-wider text-brand-yellow">{title}</h3>
+      <ul className="mt-4 space-y-2">
+        {links.map((link) => (
+          <li key={link.label}>
+            <Link href={link.href} className="text-sm text-white/80 hover:text-white">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
