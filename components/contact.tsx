@@ -46,7 +46,7 @@ export function Contact() {
     <section id="contact" className="bg-muted/50 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full bg-secondary/10 px-4 py-1.5 text-sm font-medium text-secondary mb-6">
+          <div className="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-4 py-1.5 text-sm font-bold text-brand-dark mb-6">
             <Mail className="h-4 w-4" />
             Ponte en contacto
           </div>
@@ -171,8 +171,8 @@ export function Contact() {
             <Card>
               <CardContent className="pt-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/10">
-                    <Phone className="h-5 w-5 text-secondary" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-yellow/40">
+                    <Phone className="h-5 w-5 text-brand-dark" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground">Teléfono</h3>
