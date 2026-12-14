@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { getProducts } from "@/lib/products-db"
+import { whatsappUrl } from "@/lib/site-config"
 
 export const metadata: Metadata = {
   title: "Comprar thinner en Lima — Thinner acrílico industrial | QUIMPRO",
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Comprar thinner en Lima — Thinner acrílico industrial | QUIMPRO",
     description: "Compra thinner acrílico en Lima Este con entrega rápida. QUIMPRO: 20+ años, ISO 9001:2015.",
-    url: "https://quimpro.example/comprar-thinner-lima",
+    url: "https://www.quimicaproceres.com/comprar-thinner-lima",
     type: "website",
     images: [
       {
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     title: "Comprar thinner en Lima — QUIMPRO",
     description: "Thinner acrílico industrial con entrega en Lima Este.",
   },
-  canonical: "https://quimpro.example/comprar-thinner-lima",
+  alternates: { canonical: "https://www.quimicaproceres.com/comprar-thinner-lima" },
 }
 
 export default async function ComprarThinner() {
@@ -58,13 +59,13 @@ export default async function ComprarThinner() {
             name: "Comprar thinner en Lima — Thinner acrílico industrial",
             description:
               "Compra thinner acrílico en Lima Este con entrega rápida. QUIMPRO: solventes de calidad, 20+ años, ISO 9001:2015.",
-            url: "https://quimpro.example/comprar-thinner-lima",
+            url: "https://www.quimicaproceres.com/comprar-thinner-lima",
             publisher: {
               "@type": "Organization",
               name: "QUIMPRO",
               logo: {
                 "@type": "ImageObject",
-                url: "https://quimpro.example/logo.jpg",
+                url: "https://www.quimicaproceres.com/logo.jpg",
               },
             },
           })
@@ -101,7 +102,7 @@ export default async function ComprarThinner() {
           <div className="flex gap-4 mb-12">
             <a
               className="inline-block bg-[#25D366] text-white px-6 py-3 rounded-lg"
-              href="https://wa.me/992360331?text=Hola,%20quiero%20comprar%20thinner%20en%20Lima"
+              href={whatsappUrl("Hola, quiero comprar thinner en Lima")}
               target="_blank"
               rel="noreferrer"
             >

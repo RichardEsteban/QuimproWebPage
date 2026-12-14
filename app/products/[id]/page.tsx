@@ -9,6 +9,7 @@ import { ProductImageCarousel } from "@/components/product-image-carousel"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { getProductById, getProducts } from "@/lib/products-db"
+import { whatsappUrl } from "@/lib/site-config"
 import {
   Check,
   MessageCircle,
@@ -104,14 +105,14 @@ export default async function ProductPage({
             "@context": "https://schema.org",
             "@type": "Product",
             name: product.name,
-            image: (product.images || []).map((p) => `https://quimpro.example${p}`),
+            image: (product.images || []).map((p) => encodeURI(`https://www.quimicaproceres.com${p}`)),
             description: product.shortDescription,
             sku: product.id,
             brand: {
               "@type": "Brand",
               name: "QUIMPRO",
             },
-            url: `https://quimpro.example/products/${product.id}`,
+            url: `https://www.quimicaproceres.com/products/${product.id}`,
             category: product.category,
           })
         }}
@@ -227,7 +228,7 @@ export default async function ProductPage({
                   className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white"
                 >
                   <a
-                    href={`https://wa.me/920016148?text=Hola, estoy interesado en ${product.name}`}
+                    href={whatsappUrl(`Hola, estoy interesado en ${product.name}`)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -407,7 +408,7 @@ export default async function ProductPage({
                 className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
               >
                 <a
-                  href={`https://wa.me/992360331?text=Hola, estoy interesado en ${product.name}`}
+                  href={whatsappUrl(`Hola, estoy interesado en ${product.name}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >

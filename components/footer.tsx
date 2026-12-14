@@ -3,19 +3,19 @@ import Image from "next/image"
 
 const footerLinks = {
   company: [
-    { label: "Nosotros", href: "#about" },
-    { label: "Nuestros productos", href: "#products" },
-    { label: "Contacto", href: "#contact" },
+    { label: "Nosotros", href: "/#about" },
+    { label: "Nuestros productos", href: "/#products" },
+    { label: "Contacto", href: "/#contact" },
   ],
   products: [
-    { label: "Solventes industriales", href: "#products" },
-    { label: "Solventes automotrices", href: "#products" },
-    { label: "Solventes comerciales", href: "#products" },
+    { label: "Solventes industriales", href: "/#products" },
+    { label: "Solventes automotrices", href: "/#products" },
+    { label: "Solventes comerciales", href: "/#products" },
   ],
   support: [
-    { label: "Soporte técnico", href: "#contact" },
+    { label: "Soporte técnico", href: "/#contact" },
     { label: "Hojas de seguridad (MSDS)", href: "#" },
-    { label: "Certificaciones de calidad", href: "#about" },
+    { label: "Certificaciones de calidad", href: "/#about" },
   ],
 }
 

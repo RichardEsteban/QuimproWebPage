@@ -8,15 +8,38 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react"
+import { Mail, Phone, MapPin, Send, CheckCircle, Loader2 } from "lucide-react"
+import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_E164, whatsappUrl } from "@/lib/site-config"
+
+type Status = "idle" | "sending" | "sent" | "error"
 
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<Status>("idle")
+  const [errorMessage, setErrorMessage] = useState("")
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 3000)
+    const form = e.currentTarget
+    setStatus("sending")
+    setErrorMessage("")
+
+    const data = Object.fromEntries(new FormData(form).entries())
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(json.error || "No se pudo enviar el mensaje.")
+      form.reset()
+      setStatus("sent")
+      setTimeout(() => setStatus("idle"), 6000)
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "No se pudo enviar el mensaje.")
+      setStatus("error")
+    }
   }
 
   return (
@@ -51,42 +74,66 @@ export function Contact() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="name">Nombre completo</Label>
-                      <Input id="name" placeholder="Tu nombre" required />
+                      <Input id="name" name="name" placeholder="Tu nombre" autoComplete="name" minLength={2} maxLength={80} required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="company">Empresa</Label>
-                      <Input id="company" placeholder="Tu empresa" />
+                      <Input id="company" name="company" placeholder="Tu empresa" autoComplete="organization" maxLength={120} />
                     </div>
                   </div>
-                  
+
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="email">Correo electrónico</Label>
-                      <Input id="email" type="email" placeholder="tu@empresa.com" required />
+                      <Input id="email" name="email" type="email" placeholder="tu@empresa.com" autoComplete="email" maxLength={120} required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="phone">Teléfono</Label>
-                      <Input id="phone" type="tel" placeholder="+51 999 999 999" />
+                      <Input id="phone" name="phone" type="tel" placeholder="+51 999 999 999" autoComplete="tel" maxLength={20} />
                     </div>
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="subject">Asunto</Label>
-                    <Input id="subject" placeholder="¿Cómo podemos ayudarte?" required />
+                    <Input id="subject" name="subject" placeholder="¿Cómo podemos ayudarte?" minLength={3} maxLength={120} required />
                   </div>
-                  
+
                   <div className="space-y-2">
                     <Label htmlFor="message">Mensaje</Label>
                     <Textarea
                       id="message"
+                      name="message"
                       placeholder="Cuéntanos sobre tus necesidades..."
                       rows={4}
+                      minLength={10}
+                      maxLength={2000}
                       required
                     />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={submitted}>
-                    {submitted ? (
+                  {/* Honeypot anti-bots: oculto para personas y lectores de pantalla */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="website">No completar</label>
+                    <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
+
+                  {status === "error" && (
+                    <p role="alert" className="text-sm text-destructive">
+                      {errorMessage} También puedes escribirnos por{" "}
+                      <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="underline">
+                        WhatsApp
+                      </a>
+                      .
+                    </p>
+                  )}
+
+                  <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === "sending" || status === "sent"}>
+                    {status === "sending" ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Enviando...
+                      </>
+                    ) : status === "sent" ? (
                       <>
                         <CheckCircle className="mr-2 h-4 w-4" />
                         ¡Mensaje enviado!
@@ -130,7 +177,7 @@ export function Contact() {
                   <div>
                     <h3 className="font-semibold text-foreground">Teléfono</h3>
                     <p className="text-sm text-muted-foreground mt-1">
-                      +51 920 016 148 <br />
+                      <a href={`tel:${PHONE_E164}`} className="hover:text-primary">{PHONE_DISPLAY}</a>
                     </p>
                   </div>
                 </div>
@@ -146,7 +193,7 @@ export function Contact() {
                   <div>
                     <h3 className="font-semibold text-foreground">Correo electrónico</h3>
                     <p className="text-sm text-muted-foreground mt-1">
-                      quimpro@hotmail.com<br />
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-primary">{CONTACT_EMAIL}</a>
                     </p>
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import React from "react"
 import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { whatsappUrl } from "@/lib/site-config"
 
 export const metadata = {
   title: "¿Dónde comprar thinner en Lima? Guía técnica y práctica | QUIMPRO",
@@ -564,7 +565,7 @@ export default function BlogArticle() {
               <div className="cta-banner">
                 <h4>¿Listo para cotizar?</h4>
                 <p>Solicita muestras y asesoría técnica sin compromiso. Respondemos en menos de 2 horas.</p>
-                <a href="https://wa.me/992360331">Cotizar por WhatsApp →</a>
+                <a href={whatsappUrl()}>Cotizar por WhatsApp →</a>
               </div>
 
               <h3>Certificaciones y seguridad</h3>
@@ -624,7 +625,7 @@ export default function BlogArticle() {
               <div className="sidebar-card">
                 <div className="sidebar-card-title">Cotiza ahora</div>
                 <p>Recibe atención técnica personalizada y muestras en Lima.</p>
-                <a className="cta-btn" href="https://wa.me/992360331">
+                <a className="cta-btn" href={whatsappUrl()}>
                   Escribir por WhatsApp
                 </a>
                 <p className="cta-note">Respuesta en menos de 2 horas</p>
